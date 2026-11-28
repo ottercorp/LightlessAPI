@@ -7,7 +7,11 @@ namespace LightlessSync.API.Dto.Files;
 /// <summary> A metadata request </summary>
 /// <param name="Hashes"> Requested content hashes </param>
 /// <param name="PreferredRegionId"> Optional public region ID </param>
-public sealed record DownloadPlanRequestDto(List<string> Hashes, string? PreferredRegionId = null);
+public sealed record DownloadPlanRequestDto(List<string> Hashes, string? PreferredRegionId = null)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Xubc7MipRanges { get; init; }
+}
 
 /// <summary> A versioned batch of file facts and download endpoints. </summary>
 [MessagePackObject]

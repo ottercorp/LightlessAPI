@@ -1,4 +1,4 @@
-﻿using MessagePack;
+using MessagePack;
 using System.Text.Json.Serialization;
 
 namespace LightlessSync.API.Dto.Files;
@@ -28,4 +28,6 @@ public record DownloadFileDerivedDto
     public string Profile { get; set; } = string.Empty;
     public long Size { get; set; }
     public List<string> DirectUrls { get; set; } = new();
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Xubc7MipArchiveDto[]? Xubc7MipArchives { get; set; }
 }
