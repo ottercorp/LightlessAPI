@@ -7,4 +7,8 @@ namespace LightlessSync.API.Dto.User;
 public record TemporarySyncClaimDto(
     TemporarySyncSource Source,
     long Revision,
-    List<string> ObservedHashedCids);
+    List<string> ObservedHashedCids)
+{
+    /// <summary> The public territory, current world, and instance for a nearby claim. </summary>
+    public NearbySyncLocation? Location { get; init; }
+}
