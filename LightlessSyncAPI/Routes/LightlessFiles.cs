@@ -45,8 +45,11 @@ public class LightlessFiles
     public const string RetryScopeResponseHeader = "X-Lightless-Retry-Scope";
     public const string RetryScopeOrigin = "origin";
     public const string DerivedFormatQueryParameter = "derived";
+    public const string Xubc7CapabilitiesQueryParameter = "xubc7Capabilities";
     public const string Derived_Xubc7 = "xubc7";
+    public const string Derived_Xubc7Preserved = "xubc7-preserved";
     public const string DerivedXubc7DefaultProfile = "default";
+    public const string DerivedXubc7PreservedProfile = "preserved-v1";
     public const string DerivedXubc7ProfileResponseHeader = "X-Lightless-Derived-Xubc7-Profile";
     public const string DerivedSourceHashResponseHeader = "X-Lightless-Derived-Source-Hash";
 
@@ -181,6 +184,14 @@ public class LightlessFiles
 
     public static Uri WithDerivedFormat(Uri uri, string derived)
         => WithQueryParameter(uri, DerivedFormatQueryParameter, derived);
+
+    public static Uri WithXubc7Capabilities(Uri uri, Xubc7DecoderCapabilities capabilities)
+        => capabilities == Xubc7DecoderCapabilities.None ? uri
+            : WithQueryParameter(uri, Xubc7CapabilitiesQueryParameter, ((uint)capabilities).ToString(CultureInfo.InvariantCulture));
+
+    public static bool SupportsXubc7AlternateProfile(ReadOnlySpan<char> profile, Xubc7DecoderCapabilities capabilities)
+        => (capabilities & Xubc7DecoderCapabilities.PreservedTexV1) != 0
+            && profile.Equals(DerivedXubc7PreservedProfile, StringComparison.OrdinalIgnoreCase);
 
     private static Uri WithAscfUploadChunkQuery(Uri uri, Guid uploadId, long offset, long totalSize)
     {
