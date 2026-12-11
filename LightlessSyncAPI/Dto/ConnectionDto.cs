@@ -1,5 +1,6 @@
 using LightlessSync.API.Data;
 using LightlessSync.API.Data.Enum;
+using LightlessSync.API.Dto.User;
 using MessagePack;
 
 namespace LightlessSync.API.Dto;
@@ -9,6 +10,7 @@ public record ConnectionDto(UserData User)
 {
     public Version CurrentClientVersion { get; set; } = new(0, 0, 0);
     public int ServerVersion { get; set; }
+    public BadgePreferenceDto[]? BadgePreferences { get; init; }
     public bool IsAdmin { get; set; }
     public bool IsModerator { get; set; }
     public bool HasVanity { get; set; }
@@ -35,6 +37,7 @@ public record ServerInfo
 public record ServerCapabilitiesDto
 {
     public bool SupportsAuthenticationRefresh { get; set; }
+    public bool SupportsBadgeVisibility { get; set; }
     public FileTransferCapabilitiesDto FileTransfers { get; set; } = new();
     public TemporarySyncCapabilitiesDto TemporarySync { get; set; } = new();
     public ProfileMediaCapabilitiesDto ProfileMedia { get; set; } = new();
