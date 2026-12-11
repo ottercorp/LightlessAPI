@@ -12,6 +12,8 @@ public record UserData(
     string? TextColorHex = "",
     string? TextGlowColorHex = "")
 {
+    public string[]? VisibleBadges { get; init; }
+
     [IgnoreMember]
     public string AliasOrUID => string.IsNullOrWhiteSpace(Alias) ? UID : Alias;
 }
